@@ -1,0 +1,161 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { Logo } from "@/components/layout/Navbar";
+import { createClient } from "@/lib/supabase/client";
+
+type Props = { name: string; roleLabel: string; chapterName: string | null };
+
+// "ready: false" items are built in the next steps
+const NAV = [
+  { href: "/admin/dashboard", match: "/admin/dashboard", label: "Dashboard", ready: true },
+  {
+    href: "/admin/applications/student",
+    match: "/admin/applications",
+    label: "Applications",
+    ready: true,
+  },
+  { href: "/admin/forms", match: "/admin/forms", label: "Form settings", ready: true },
+  { href: "/admin/referrals", match: "/admin/referrals", label: "Referral codes", ready: true },
+  { href: "/admin/chapters", match: "/admin/chapters", label: "Chapters", ready: false },
+  { href: "/admin/people", match: "/admin/people", label: "People", ready: false },
+  { href: "/admin/content", match: "/admin/content", label: "Site content", ready: false },
+];
+
+function Panel({
+  name,
+  roleLabel,
+  chapterName,
+  onNavigate,
+}: Props & { onNavigate?: () => void }) {
+  const pathname = usePathname();
+  const router = useRouter();
+  const [leaving, setLeaving] = useState(false);
+
+  const signOut = async () => {
+    setLeaving(true);
+    await createClient().auth.signOut();
+    router.replace("/admin/login");
+    router.refresh();
+  };
+
+  return (
+    <div className="flex h-full flex-col">
+      <div className="px-6 pt-7">
+        <Logo />
+        <p className="eyebrow mt-5 text-brand">Admin panel</p>
+      </div>
+
+      <nav className="mt-6 flex-1 space-y-1 px-3" aria-label="Admin">
+        {NAV.map((item) => {
+          const active = pathname.startsWith(item.match);
+          if (!item.ready) {
+            return (
+              <span
+                key={item.href}
+                aria-disabled="true"
+                className="flex cursor-not-allowed items-center justify-between rounded-xl px-3 py-2.5 text-[15px] font-semibold text-foreground/35"
+              >
+                {item.label}
+                <span className="rounded-full bg-foreground/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider">
+                  Soon
+                </span>
+              </span>
+            );
+          }
+          return (
+            <Link
+              key={item.href}
+              href={item.href}
+              onClick={onNavigate}
+              aria-current={active ? "page" : undefined}
+              className={`flex items-center rounded-xl px-3 py-2.5 text-[15px] font-bold transition-colors ${
+                active
+                  ? "bg-foreground text-white"
+                  : "text-foreground/80 hover:bg-foreground/5 hover:text-brand"
+              }`}
+            >
+              {item.label}
+            </Link>
+          );
+        })}
+      </nav>
+
+      <div className="border-t border-line p-5">
+        <p className="truncate text-sm font-bold">{name}</p>
+        <p className="mt-0.5 text-xs font-semibold text-brand">{roleLabel}</p>
+        {chapterName && (
+          <p className="mt-0.5 truncate text-xs text-muted">{chapterName}</p>
+        )}
+        <button
+          type="button"
+          onClick={signOut}
+          disabled={leaving}
+          className="mt-4 w-full rounded-full border border-line px-4 py-2.5 text-sm font-bold transition-colors hover:border-brand hover:text-brand disabled:opacity-60"
+        >
+          {leaving ? "Signing out…" : "Sign out"}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+export default function AdminSidebar(props: Props) {
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+
+  // close the mobile menu when the page changes
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
+  return (
+    <>
+      {/* Desktop */}
+      <aside className="sticky top-0 hidden h-screen w-[270px] shrink-0 border-r border-line bg-card lg:block">
+        <Panel {...props} />
+      </aside>
+
+      {/* Mobile top bar */}
+      <div className="sticky top-0 z-40 flex items-center justify-between border-b border-line bg-background/90 px-5 py-3 backdrop-blur-xl lg:hidden">
+        <Logo />
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          aria-label="Open menu"
+          className="rounded-full border border-line bg-card px-4 py-2 text-sm font-bold"
+        >
+          Menu
+        </button>
+      </div>
+
+      <AnimatePresence>
+        {open && (
+          <>
+            <motion.button
+              type="button"
+              aria-label="Close menu"
+              className="fixed inset-0 z-40 bg-foreground/50 lg:hidden"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setOpen(false)}
+            />
+            <motion.aside
+              className="fixed inset-y-0 left-0 z-50 w-[280px] bg-card shadow-2xl lg:hidden"
+              initial={{ x: "-100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "-100%" }}
+              transition={{ type: "spring", stiffness: 320, damping: 34 }}
+            >
+              <Panel {...props} onNavigate={() => setOpen(false)} />
+            </motion.aside>
+          </>
+        )}
+      </AnimatePresence>
+    </>
+  );
+}
