@@ -59,6 +59,13 @@ export const CONTENT_DEFAULTS = {
 
   // ---- Legal pages ----
   contact_email: "",
+  contact_phone: "",
+  contact_address: "",
+  social_facebook: "",
+  social_instagram: "",
+  social_x: "",
+  social_linkedin: "",
+  social_youtube: "",
 } as const;
 
 export type ContentKey = keyof typeof CONTENT_DEFAULTS;

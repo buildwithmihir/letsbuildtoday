@@ -131,6 +131,7 @@ export function SelectField({
   value,
   onChange,
   options,
+  labels,
   required,
   error,
   help,
@@ -141,6 +142,8 @@ export function SelectField({
   value: string;
   onChange: (v: string) => void;
   options: readonly string[];
+  // optional display names: the stored value stays the option, the screen shows the label
+  labels?: Record<string, string>;
   required?: boolean;
   error?: string;
   help?: string;
@@ -164,7 +167,7 @@ export function SelectField({
         <option value="">Select…</option>
         {options.map((o) => (
           <option key={o} value={o} className="text-foreground">
-            {o}
+            {labels?.[o] ?? o}
           </option>
         ))}
       </select>

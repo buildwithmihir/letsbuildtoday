@@ -18,11 +18,21 @@ const NAV = [
     label: "Applications",
     ready: true,
   },
+  { href: "/admin/problems", match: "/admin/problems", label: "Problems", ready: true },
+  { href: "/admin/ideas", match: "/admin/ideas", label: "Ideas", ready: true },
+  { href: "/admin/events", match: "/admin/events", label: "Events", ready: true },
+  { href: "/admin/gallery", match: "/admin/gallery", label: "Gallery", ready: true },
+  { href: "/admin/announcements", match: "/admin/announcements", label: "Announcements", ready: true },
+  { href: "/admin/impact", match: "/admin/impact", label: "Impact", ready: true },
+  { href: "/admin/partners", match: "/admin/partners", label: "Partners", ready: true },
+  { href: "/admin/enquiries", match: "/admin/enquiries", label: "Enquiries", ready: true },
+  { href: "/admin/subscribers", match: "/admin/subscribers", label: "Subscribers", ready: true },
+  { href: "/admin/agenda", match: "/admin/agenda", label: "Development agenda", ready: true },
   { href: "/admin/forms", match: "/admin/forms", label: "Form settings", ready: true },
   { href: "/admin/referrals", match: "/admin/referrals", label: "Referral codes", ready: true },
-  { href: "/admin/chapters", match: "/admin/chapters", label: "Chapters", ready: false },
-  { href: "/admin/people", match: "/admin/people", label: "People", ready: false },
-  { href: "/admin/content", match: "/admin/content", label: "Site content", ready: false },
+  { href: "/admin/people", match: "/admin/people", label: "People", ready: true },
+  { href: "/admin/chapters", match: "/admin/chapters", label: "Chapters", ready: true },
+  { href: "/admin/content", match: "/admin/content", label: "Site content", ready: true },
 ];
 
 function Panel({
@@ -42,6 +52,8 @@ function Panel({
     router.refresh();
   };
 
+  const onAccount = pathname.startsWith("/admin/account");
+
   return (
     <div className="flex h-full flex-col">
       <div className="px-6 pt-7">
@@ -49,7 +61,7 @@ function Panel({
         <p className="eyebrow mt-5 text-brand">Admin panel</p>
       </div>
 
-      <nav className="mt-6 flex-1 space-y-1 px-3" aria-label="Admin">
+      <nav className="mt-6 flex-1 space-y-1 overflow-y-auto px-3" aria-label="Admin">
         {NAV.map((item) => {
           const active = pathname.startsWith(item.match);
           if (!item.ready) {
@@ -90,11 +102,23 @@ function Panel({
         {chapterName && (
           <p className="mt-0.5 truncate text-xs text-muted">{chapterName}</p>
         )}
+        <Link
+          href="/admin/account"
+          onClick={onNavigate}
+          aria-current={onAccount ? "page" : undefined}
+          className={`mt-4 block w-full rounded-full border px-4 py-2.5 text-center text-sm font-bold transition-colors ${
+            onAccount
+              ? "border-foreground bg-foreground text-white"
+              : "border-line hover:border-brand hover:text-brand"
+          }`}
+        >
+          My account
+        </Link>
         <button
           type="button"
           onClick={signOut}
           disabled={leaving}
-          className="mt-4 w-full rounded-full border border-line px-4 py-2.5 text-sm font-bold transition-colors hover:border-brand hover:text-brand disabled:opacity-60"
+          className="mt-2 w-full rounded-full border border-line px-4 py-2.5 text-sm font-bold transition-colors hover:border-brand hover:text-brand disabled:opacity-60"
         >
           {leaving ? "Signing out…" : "Sign out"}
         </button>
@@ -149,7 +173,7 @@ export default function AdminSidebar(props: Props) {
               initial={{ x: "-100%" }}
               animate={{ x: 0 }}
               exit={{ x: "-100%" }}
-              transition={{ type: "spring", stiffness: 320, damping: 34 }}
+              transition={{ type: "spring", stiffness: 300, damping: 34 }}
             >
               <Panel {...props} onNavigate={() => setOpen(false)} />
             </motion.aside>
