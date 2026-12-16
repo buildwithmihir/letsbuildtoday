@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Let's Build Today
 
-## Getting Started
+Website, chapter sites and admin panel for Let's Build Today. Built with Next.js, Supabase,
+Resend, Tailwind CSS v4, Framer Motion, GSAP and three.js.
 
-First, run the development server:
+## Run on your computer (Windows)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+1. Install Node.js (LTS).
+2. In the project folder:
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+        npm install
+        Copy-Item .env.example .env.local
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Fill `.env.local` with the Supabase and Resend keys.
+4. Run the migrations in `supabase/migrations/` (see `DEPLOYMENT.md`).
+5. Start:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+        npm run dev
 
-## Learn More
+Main site: http://localhost:3000
+Admin panel: http://localhost:3000/admin
+Chapter site (Chrome opens this by itself): http://bihar.localhost:3000
 
-To learn more about Next.js, take a look at the following resources:
+## Useful commands
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+    npm run dev      start the development server
+    npm run build    production build (run before every release)
+    npm run lint     check the code
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Where things are
 
-## Deploy on Vercel
+- `src/app/(main)`: public pages of the main site
+- `src/app/c/[chapter]`: chapter sites (the proxy rewrites `slug.domain` to this)
+- `src/app/admin`: admin panel
+- `src/app/api`: form submissions and CSV exports
+- `src/lib`: rules, validators, emails, data access
+- `supabase/migrations`: the database, run in number order
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+More in `DEPLOYMENT.md`.

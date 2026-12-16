@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ChapterHero from "@/components/home/ChapterHero";
+import ChapterSections from "@/components/chapter/ChapterSections";
 import Button from "@/components/ui/Button";
 import {
   FORM_LABELS,
   getChapterBySlug,
   getFormStatus,
+  mainSiteUrl,
   type Chapter,
   type FormType,
 } from "@/lib/chapter";
+import { getChapterContent } from "@/lib/public-chapter";
 
 type PageProps = { params: Promise<{ chapter: string }> };
 
@@ -43,12 +46,15 @@ export default async function ChapterPage({ params }: PageProps) {
   const chapter = await getChapterBySlug(slug);
   if (!chapter) notFound();
 
-  const statuses = await Promise.all(
-    FORM_ORDER.map(async (type) => ({
-      type,
-      ...(await getFormStatus(chapter.id, type)),
-    }))
-  );
+  const [statuses, content] = await Promise.all([
+    Promise.all(
+      FORM_ORDER.map(async (type) => ({
+        type,
+        ...(await getFormStatus(chapter.id, type)),
+      }))
+    ),
+    getChapterContent(chapter.id),
+  ]);
 
   // The hero button follows the main registration (student form)
   const student = statuses.find((s) => s.type === "student")!;
@@ -113,6 +119,12 @@ export default async function ChapterPage({ params }: PageProps) {
           </div>
         </div>
       </section>
+
+      <ChapterSections
+        content={content}
+        mainUrl={mainSiteUrl()}
+        chapterName={chapter.name}
+      />
     </>
   );
 }

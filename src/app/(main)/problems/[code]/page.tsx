@@ -249,11 +249,8 @@ export default async function ProblemPage({ params }: Props) {
           </div>
         </Reveal>
 
-        <Reveal className="mt-10 flex flex-wrap gap-3">
-          <Button href="/submit-problem" arrow>
-            Report another problem
-          </Button>
-        <Button href={`/submit-idea?problem=${p.code}`} arrow>
+                <Reveal className="mt-10 flex flex-wrap gap-3">
+          <Button href={`/submit-idea?problem=${p.code}`} arrow>
             Suggest a Solution
           </Button>
           <Button href="/submit-problem" variant="outline">

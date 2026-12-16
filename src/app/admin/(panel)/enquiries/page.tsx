@@ -121,6 +121,11 @@ export default async function EnquiriesAdminPage({ searchParams }: Props) {
   const totalPages = Math.max(1, Math.ceil(totalCount / PAGE_SIZE));
   const filtered = Boolean(q || kind);
 
+    const exportParams = new URLSearchParams();
+  if (q) exportParams.set("q", q);
+  if (status) exportParams.set("status", status);
+  if (kind) exportParams.set("kind", kind);
+
   const link = (over: Record<string, string>) => {
     const p = new URLSearchParams();
     const merged: Record<string, string> = { q, status, kind, page: String(page), ...over };
@@ -193,11 +198,19 @@ export default async function EnquiriesAdminPage({ searchParams }: Props) {
         </div>
       </form>
 
-      <p className="mt-5 text-sm font-semibold text-muted">
-        {totalCount === 0
-          ? "No enquiries"
-          : `Showing ${from + 1}–${Math.min(from + PAGE_SIZE, totalCount)} of ${totalCount}`}
-      </p>
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+        <p className="text-sm font-semibold text-muted">
+          {totalCount === 0
+            ? "No enquiries"
+            : `Showing ${from + 1}–${Math.min(from + PAGE_SIZE, totalCount)} of ${totalCount}`}
+        </p>
+        <a
+          href={`/api/admin/enquiries-export?${exportParams.toString()}`}
+          className="rounded-full border border-line bg-card px-5 py-2 text-sm font-bold transition-colors hover:border-brand hover:text-brand"
+        >
+          Export CSV
+        </a>
+      </div>
 
       <div className="mt-4">
         {rows.length === 0 ? (

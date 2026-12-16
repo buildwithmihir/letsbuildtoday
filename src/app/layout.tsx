@@ -23,6 +23,14 @@ const TITLE = "Let’s Build Today | A Youth-Led Initiative";
 const DESCRIPTION =
   "Let’s Build Today is a youth-led initiative bringing people together to identify real-world challenges, develop practical solutions and take action for a better tomorrow.";
 
+// shown in browser tabs and when a link is shared on WhatsApp, Facebook or X
+const LOGO = {
+  url: "/images/logo-mark.png",
+  width: 507,
+  height: 700,
+  alt: "Let’s Build Today logo",
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
@@ -31,17 +39,23 @@ export const metadata: Metadata = {
   },
   description: DESCRIPTION,
   applicationName: "Let’s Build Today",
+  icons: {
+    icon: "/images/logo-mark.png",
+    apple: "/images/logo-mark.png",
+  },
   openGraph: {
     type: "website",
     siteName: "Let’s Build Today",
     title: TITLE,
     description: DESCRIPTION,
     locale: "en_IN",
+    images: [LOGO],
   },
   twitter: {
     card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
+    images: [LOGO.url],
   },
 };
 

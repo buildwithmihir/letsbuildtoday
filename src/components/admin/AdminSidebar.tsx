@@ -9,30 +9,135 @@ import { createClient } from "@/lib/supabase/client";
 
 type Props = { name: string; roleLabel: string; chapterName: string | null };
 
-// "ready: false" items are built in the next steps
+// "ready: false" items are shown as "Soon"
 const NAV = [
-  { href: "/admin/dashboard", match: "/admin/dashboard", label: "Dashboard", ready: true },
+  {
+    href: "/admin/dashboard",
+    match: "/admin/dashboard",
+    label: "Dashboard",
+    ready: true,
+  },
   {
     href: "/admin/applications/student",
     match: "/admin/applications",
     label: "Applications",
     ready: true,
   },
-  { href: "/admin/problems", match: "/admin/problems", label: "Problems", ready: true },
+  {
+    href: "/admin/problems",
+    match: "/admin/problems",
+    label: "Problems",
+    ready: true,
+  },
   { href: "/admin/ideas", match: "/admin/ideas", label: "Ideas", ready: true },
-  { href: "/admin/events", match: "/admin/events", label: "Events", ready: true },
-  { href: "/admin/gallery", match: "/admin/gallery", label: "Gallery", ready: true },
-  { href: "/admin/announcements", match: "/admin/announcements", label: "Announcements", ready: true },
-  { href: "/admin/impact", match: "/admin/impact", label: "Impact", ready: true },
-  { href: "/admin/partners", match: "/admin/partners", label: "Partners", ready: true },
-  { href: "/admin/enquiries", match: "/admin/enquiries", label: "Enquiries", ready: true },
-  { href: "/admin/subscribers", match: "/admin/subscribers", label: "Subscribers", ready: true },
-  { href: "/admin/agenda", match: "/admin/agenda", label: "Development agenda", ready: true },
-  { href: "/admin/forms", match: "/admin/forms", label: "Form settings", ready: true },
-  { href: "/admin/referrals", match: "/admin/referrals", label: "Referral codes", ready: true },
-  { href: "/admin/people", match: "/admin/people", label: "People", ready: true },
-  { href: "/admin/chapters", match: "/admin/chapters", label: "Chapters", ready: true },
-  { href: "/admin/content", match: "/admin/content", label: "Site content", ready: true },
+  {
+    href: "/admin/events",
+    match: "/admin/events",
+    label: "Events",
+    ready: true,
+  },
+  {
+    href: "/admin/gallery",
+    match: "/admin/gallery",
+    label: "Gallery",
+    ready: true,
+  },
+  {
+    href: "/admin/announcements",
+    match: "/admin/announcements",
+    label: "Announcements",
+    ready: true,
+  },
+  {
+    href: "/admin/impact",
+    match: "/admin/impact",
+    label: "Impact",
+    ready: true,
+  },
+  {
+    href: "/admin/partners",
+    match: "/admin/partners",
+    label: "Partners",
+    ready: true,
+  },
+  {
+    href: "/admin/enquiries",
+    match: "/admin/enquiries",
+    label: "Enquiries",
+    ready: true,
+  },
+  {
+    href: "/admin/subscribers",
+    match: "/admin/subscribers",
+    label: "Subscribers",
+    ready: true,
+  },
+  {
+    href: "/admin/newsletter",
+    match: "/admin/newsletter",
+    label: "Newsletter",
+    ready: true,
+  },
+  {
+    href: "/admin/agenda",
+    match: "/admin/agenda",
+    label: "Development agenda",
+    ready: true,
+  },
+  {
+    href: "/admin/forms",
+    match: "/admin/forms",
+    label: "Form settings",
+    ready: true,
+  },
+  {
+    href: "/admin/referrals",
+    match: "/admin/referrals",
+    label: "Referral codes",
+    ready: true,
+  },
+  {
+    href: "/admin/people",
+    match: "/admin/people",
+    label: "People",
+    ready: true,
+  },
+  {
+    href: "/admin/chapters",
+    match: "/admin/chapters",
+    label: "Chapters",
+    ready: true,
+  },
+  {
+    href: "/admin/content",
+    match: "/admin/content",
+    label: "Site content",
+    ready: true,
+  },
+  {
+    href: "/admin/emails",
+    match: "/admin/emails",
+    label: "Email log",
+    ready: true,
+  },
+  {
+    href: "/admin/activity",
+    match: "/admin/activity",
+    label: "Activity log",
+    ready: true,
+  },
+  {
+    href: "/admin/privacy",
+    match: "/admin/privacy",
+    label: "Data requests",
+    ready: true,
+  },
+  {
+    href: "/admin/health",
+    match: "/admin/health",
+    label: "System check",
+    ready: true,
+  },
 ];
 
 function Panel({
@@ -99,9 +204,7 @@ function Panel({
       <div className="border-t border-line p-5">
         <p className="truncate text-sm font-bold">{name}</p>
         <p className="mt-0.5 text-xs font-semibold text-brand">{roleLabel}</p>
-        {chapterName && (
-          <p className="mt-0.5 truncate text-xs text-muted">{chapterName}</p>
-        )}
+        {chapterName && <p className="mt-0.5 truncate text-xs text-muted">{chapterName}</p>}
         <Link
           href="/admin/account"
           onClick={onNavigate}

@@ -24,6 +24,7 @@ const TAKE_PART = [
   { href: "/submit-problem", label: "Submit a Problem" },
   { href: "/submit-idea", label: "Share an Idea" },
   { href: "/track", label: "Track a Report" },
+  { href: "/search", label: "Search" },
 ];
 
 const LEGAL = [
