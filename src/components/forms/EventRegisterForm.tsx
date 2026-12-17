@@ -152,17 +152,33 @@ export default function EventRegisterForm({
         role="status"
       >
         <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-brand text-white">
-          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+          <svg
+            width="30"
+            height="30"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M5 12.5l4.5 4.5L19 7.5"
+              stroke="currentColor"
+              strokeWidth="2.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
           </svg>
         </span>
-        <h3 className="mt-5 font-heading text-2xl font-extrabold">You are registered</h3>
+        <h3 className="mt-5 font-heading text-2xl font-extrabold">
+          You are registered
+        </h3>
         <p className="mx-auto mt-2 max-w-md text-muted">
           Thank you for registering for {title}. We have sent the details to
           your email. Keep this registration ID safe.
         </p>
         <div className="mx-auto mt-6 flex max-w-sm items-center justify-between gap-3 rounded-2xl border border-dashed border-brand bg-brand/5 px-5 py-3.5">
-          <span className="font-heading text-xl font-extrabold tracking-wider">{code}</span>
+          <span className="font-heading text-xl font-extrabold tracking-wider">
+            {code}
+          </span>
           <button
             type="button"
             onClick={copyCode}
@@ -171,6 +187,14 @@ export default function EventRegisterForm({
             {copied ? "Copied" : "Copy"}
           </button>
         </div>
+        <p className="mt-5">
+          <a
+            href={`/pass/${code}`}
+            className="font-bold text-brand underline-offset-4 hover:underline"
+          >
+            Open your entry pass (QR code) →
+          </a>
+        </p>
       </motion.div>
     );
   }

@@ -7,21 +7,25 @@ export type EventEmailCtx = {
   when: string;
   where: string;
   eventUrl: string;
+  passUrl: string; // the page with the entry pass
+  qrUrl: string; // the picture of the QR code
 };
 
 export function buildEventEmail(ctx: EventEmailCtx) {
   const first = firstName(ctx.name);
   const content: Content = {
-    subject: `You are registered: ${ctx.title}`,
+    subject: `Your entry pass: ${ctx.title}`,
     heading: "You are registered",
     codeLabel: "REGISTRATION ID",
-    cta: { label: "View the event", url: ctx.eventUrl },
+    image: { url: ctx.qrUrl, alt: "QR code of your entry pass" },
+    cta: { label: "Open your entry pass", url: ctx.passUrl },
     lines: [
       `Hi ${first},`,
       `Thank you for registering for "${ctx.title}".`,
       `When: ${ctx.when}`,
       ...(ctx.where ? [`Where: ${ctx.where}`] : []),
-      "Please keep the registration ID below. We may ask for it at the entrance.",
+      "Show the QR code below at the entrance. If the picture does not load, open your entry pass with the button, or tell the volunteer your registration ID.",
+      `About the event: ${ctx.eventUrl}`,
     ],
   };
   return render(content, ctx.code, "");

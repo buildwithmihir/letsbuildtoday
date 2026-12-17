@@ -37,6 +37,18 @@ const NAV = [
     ready: true,
   },
   {
+    href: "/admin/scan",
+    match: "/admin/scan",
+    label: "Scan entry passes",
+    ready: true,
+  },
+  {
+    href: "/admin/volunteers",
+    match: "/admin/volunteers",
+    label: "Volunteer scanners",
+    ready: true,
+  },
+  {
     href: "/admin/gallery",
     match: "/admin/gallery",
     label: "Gallery",

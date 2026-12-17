@@ -19,8 +19,8 @@ function LoginForm() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(
     params.get("error") === "no-access"
-      ? "Please sign in with an account that has admin access."
-      : ""
+      ? "Please sign in with an account that has access."
+      : "",
   );
 
   const onSubmit = async (e: React.FormEvent) => {
@@ -36,34 +36,52 @@ function LoginForm() {
     });
 
     if (authError || !data.user) {
-      setError("Incorrect email or password.");
+      setError(
+        authError?.message
+          ? `Sign in failed: ${authError.message}`
+          : "Incorrect email or password.",
+      );
       setBusy(false);
       return;
     }
 
-    // a valid login is not enough: the account must also be an active admin
+    // a valid login is not enough: the account must be an active admin ...
     const { data: profile } = await supabase
       .from("profiles")
       .select("is_active")
       .eq("id", data.user.id)
       .maybeSingle();
 
-    if (!profile || !profile.is_active) {
-      await supabase.auth.signOut();
-      setError("This account does not have admin access.");
-      setBusy(false);
+    if (profile?.is_active) {
+      router.replace("/admin/dashboard");
+      router.refresh();
       return;
     }
 
-    router.replace("/admin/dashboard");
-    router.refresh();
+    // ... or an active volunteer scanner, who only sees the scan page
+    const { data: scanner } = await supabase
+      .from("scanner_accounts")
+      .select("is_active")
+      .eq("id", data.user.id)
+      .maybeSingle();
+
+    if (scanner?.is_active) {
+      router.replace("/admin/scan");
+      router.refresh();
+      return;
+    }
+
+    await supabase.auth.signOut();
+    setError("This account does not have access.");
+    setBusy(false);
   };
 
   return (
     <form onSubmit={onSubmit} noValidate className="w-full max-w-md">
       <h1 className="font-heading text-4xl font-extrabold">Admin sign in</h1>
       <p className="mt-2 text-muted">
-        Sign in to manage chapters, applications and website content.
+        Sign in to manage chapters, applications and website content, or to scan
+        entry passes at an event.
       </p>
 
       {error && (

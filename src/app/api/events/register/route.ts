@@ -2,7 +2,11 @@ import { NextResponse, after } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { sendEmail } from "@/lib/email/send";
 import { buildEventEmail } from "@/lib/email/event-templates";
-import { eventRegSchema, needsGuardian, registrationState } from "@/lib/event-reg";
+import {
+  eventRegSchema,
+  needsGuardian,
+  registrationState,
+} from "@/lib/event-reg";
 import { fmtDateTime } from "@/lib/events";
 
 export const runtime = "nodejs";
@@ -29,7 +33,10 @@ export async function POST(request: Request) {
   }
   const startedAt = Number(body.startedAt);
   if (Number.isFinite(startedAt) && Date.now() - startedAt < 3000) {
-    return fail("That was very quick. Please check your answers and submit again.", 429);
+    return fail(
+      "That was very quick. Please check your answers and submit again.",
+      429,
+    );
   }
 
   // ---- validate (same rules as the browser) ----
@@ -51,7 +58,7 @@ export async function POST(request: Request) {
   const { data: ev } = await db
     .from("events")
     .select(
-      "id, slug, title, kind, starts_at, ends_at, venue, city, chapter_id, registration_enabled, registration_open, registration_deadline, capacity"
+      "id, slug, title, kind, starts_at, ends_at, venue, city, chapter_id, registration_enabled, registration_open, registration_deadline, capacity",
     )
     .eq("slug", slug)
     .eq("status", "published")
@@ -74,16 +81,23 @@ export async function POST(request: Request) {
       endsAt: ev.ends_at,
       kind: ev.kind,
     },
-    count ?? 0
+    count ?? 0,
   );
   if (!state.open) {
-    return fail(state.reason || "Registration is not available for this event.", 403);
+    return fail(
+      state.reason || "Registration is not available for this event.",
+      403,
+    );
   }
 
   // ---- save ----
   const email = v.email.toLowerCase();
   const guardian = needsGuardian(v.age)
-    ? { name: v.guardian_name, phone: v.guardian_phone, consent: v.guardian_consent === true }
+    ? {
+        name: v.guardian_name,
+        phone: v.guardian_phone,
+        consent: v.guardian_consent === true,
+      }
     : null;
 
   const { data: saved, error } = await db
@@ -113,7 +127,7 @@ export async function POST(request: Request) {
     return fail("We could not save your registration. Please try again.", 500);
   }
 
-  // ---- confirmation email (sent after the response, so the form does not wait) ----
+  // ---- confirmation email with the QR entry pass (sent after the response) ----
   const mail = buildEventEmail({
     name: v.full_name,
     code: saved.reg_code,
@@ -121,6 +135,8 @@ export async function POST(request: Request) {
     when: fmtDateTime(ev.starts_at),
     where: [ev.venue, ev.city].filter(Boolean).join(", "),
     eventUrl: `${MAIN}/events/${ev.slug}`,
+    passUrl: `${MAIN}/pass/${saved.reg_code}`,
+    qrUrl: `${MAIN}/api/pass/${saved.reg_code}/qr.png`,
   });
   after(() =>
     sendEmail({
@@ -128,7 +144,7 @@ export async function POST(request: Request) {
       ...mail,
       template: "event_registered",
       chapterId: ev.chapter_id ?? undefined,
-    })
+    }),
   );
 
   return NextResponse.json({ ok: true, code: saved.reg_code });

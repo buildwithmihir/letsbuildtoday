@@ -32,7 +32,11 @@ export const FORM_NAME: Record<string, string> = {
   ambassador: "Campus Ambassador application",
 };
 
-export const STATUS_EMAIL_KINDS: string[] = ["shortlisted", "approved", "rejected"];
+export const STATUS_EMAIL_KINDS: string[] = [
+  "shortlisted",
+  "approved",
+  "rejected",
+];
 
 // ---------- shared look ----------
 const C = {
@@ -58,13 +62,15 @@ export type Content = {
   lines: string[];
   codeLabel: string;
   cta?: { label: string; url: string };
+  // a picture shown above the code box (for example the QR code of an entry pass)
+  image?: { url: string; alt: string };
 };
 
 export function render(c: Content, code: string, footerName: string) {
   const paragraphs = c.lines
     .map(
       (line) =>
-        `<p style="margin:0 0 14px;font-size:16px;line-height:1.6;color:${C.muted};">${esc(line)}</p>`
+        `<p style="margin:0 0 14px;font-size:16px;line-height:1.6;color:${C.muted};">${esc(line)}</p>`,
     )
     .join("");
 
@@ -74,6 +80,15 @@ export function render(c: Content, code: string, footerName: string) {
       ? `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:22px 0 4px;">
            <tr><td style="background:${C.orange};border-radius:999px;">
              <a href="${esc(c.cta.url)}" style="display:inline-block;padding:13px 26px;font-size:15px;font-weight:700;color:#ffffff;text-decoration:none;">${esc(c.cta.label)}</a>
+           </td></tr>
+         </table>`
+      : "";
+
+  const image =
+    c.image && /^https?:\/\//i.test(c.image.url)
+      ? `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:8px 0 4px;">
+           <tr><td style="background:#ffffff;border:1px solid ${C.line};border-radius:12px;padding:12px;">
+             <img src="${esc(c.image.url)}" width="180" height="180" alt="${esc(c.image.alt)}" style="display:block;width:180px;height:180px;" />
            </td></tr>
          </table>`
       : "";
@@ -98,6 +113,7 @@ export function render(c: Content, code: string, footerName: string) {
           <td style="background:#ffffff;border:1px solid ${C.line};border-radius:20px;padding:32px;">
             <h1 style="margin:0 0 18px;font-size:26px;line-height:1.2;color:${C.teal};">${esc(c.heading)}</h1>
             ${paragraphs}
+            ${image}
             <table role="presentation" cellpadding="0" cellspacing="0" style="margin:22px 0 4px;">
               <tr>
                 <td style="border:1px dashed ${C.orange};background:#fff4ec;border-radius:12px;padding:14px 20px;">
@@ -132,7 +148,8 @@ export function render(c: Content, code: string, footerName: string) {
   return { subject: c.subject, html, text };
 }
 
-export const firstName = (name: string) => name.trim().split(/\s+/)[0] || "there";
+export const firstName = (name: string) =>
+  name.trim().split(/\s+/)[0] || "there";
 
 // ---------- applications (volunteer, ambassador, student) ----------
 function applicationContent(kind: EmailKind, ctx: EmailCtx): Content {
@@ -251,6 +268,9 @@ function problemContent(kind: ProblemEmailKind, ctx: ProblemEmailCtx): Content {
   }
 }
 
-export function buildProblemEmail(kind: ProblemEmailKind, ctx: ProblemEmailCtx) {
+export function buildProblemEmail(
+  kind: ProblemEmailKind,
+  ctx: ProblemEmailCtx,
+) {
   return render(problemContent(kind, ctx), ctx.code, "");
 }

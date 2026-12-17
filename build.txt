@@ -1,0 +1,106 @@
+npm notice run letsbuildtoday@0.1.0 build
+npm notice run next build
+▲ Next.js 16.5.1 (Turbopack)
+- Environments: .env.local
+✓ Running next.config.ts took 2.7s
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 16.1s
+  Running TypeScript ...
+  Finished TypeScript in 9.1s ...
+  Collecting page data using 11 workers ...
+  Generating static pages using 11 workers (0/49) ...
+  Generating static pages using 11 workers (12/49) 
+  Generating static pages using 11 workers (24/49) 
+  Generating static pages using 11 workers (36/49) 
+✓ Generating static pages using 11 workers (49/49) in 343ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ƒ /
+├ ○ /_not-found
+├ ƒ /about
+├ ○ /admin
+├ ƒ /admin/account
+├ ƒ /admin/activity
+├ ƒ /admin/agenda
+├ ƒ /admin/announcements
+├ ƒ /admin/applications
+├ ƒ /admin/applications/[formType]
+├ ƒ /admin/chapters
+├ ƒ /admin/content
+├ ƒ /admin/dashboard
+├ ƒ /admin/emails
+├ ƒ /admin/enquiries
+├ ƒ /admin/events
+├ ƒ /admin/events/[id]/registrations
+├ ƒ /admin/forms
+├ ƒ /admin/gallery
+├ ƒ /admin/health
+├ ƒ /admin/ideas
+├ ƒ /admin/impact
+├ ○ /admin/login
+├ ƒ /admin/newsletter
+├ ƒ /admin/partners
+├ ƒ /admin/people
+├ ƒ /admin/privacy
+├ ƒ /admin/problems
+├ ƒ /admin/referrals
+├ ƒ /admin/scan
+├ ƒ /admin/subscribers
+├ ƒ /admin/volunteers
+├ ƒ /agenda
+├ ƒ /agenda/[slug]
+├ ƒ /api/admin/enquiries-export
+├ ƒ /api/admin/event-registrations-export
+├ ƒ /api/admin/export
+├ ƒ /api/admin/gallery-upload
+├ ƒ /api/admin/ideas-export
+├ ƒ /api/admin/problems-export
+├ ƒ /api/admin/report-upload
+├ ƒ /api/admin/status
+├ ƒ /api/admin/subscribers-export
+├ ƒ /api/apply
+├ ƒ /api/enquiries
+├ ƒ /api/events/register
+├ ƒ /api/ideas
+├ ƒ /api/newsletter
+├ ƒ /api/pass/[code]/qr.png
+├ ƒ /api/problems
+├ ○ /apple-icon.png
+├ ƒ /c/[chapter]
+├ ƒ /c/[chapter]/apply/[formType]
+├ ƒ /chapters
+├ ƒ /contact
+├ ƒ /events
+├ ƒ /events/[slug]
+├ ƒ /gallery
+├ ƒ /gallery/[slug]
+├ ƒ /get-involved
+├ ○ /icon.png
+├ ƒ /ideas
+├ ƒ /ideas/[code]
+├ ƒ /impact
+├ ƒ /legal/[doc]
+├ ○ /manifest.webmanifest
+├ ○ /opengraph-image.png
+├ ƒ /partners
+├ ƒ /pass/[code]
+├ ƒ /problems
+├ ƒ /problems/[code]
+├ ƒ /robots.txt
+├ ƒ /search
+├ ƒ /sitemap.xml
+├ ƒ /submit-idea
+├ ƒ /submit-problem
+├ ƒ /track
+├ ƒ /unsubscribe
+├ ƒ /updates
+└ ƒ /updates/[slug]
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
