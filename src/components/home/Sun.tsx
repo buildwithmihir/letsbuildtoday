@@ -123,7 +123,7 @@ export default function Sun() {
       dpr={[1, 1.5]}
       camera={{ position: [0, 0, 5], fov: 35 }}
       gl={{ alpha: true, antialias: true }}
-      style={{ background: "transparent" }}
+      style={{ background: "transparent", pointerEvents: "none" }}
     >
       <ambientLight intensity={1.1} />
       <directionalLight position={[3, 3, 4]} intensity={2.2} />

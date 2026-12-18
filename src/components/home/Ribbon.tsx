@@ -210,20 +210,25 @@ export default function Ribbon() {
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   return (
-    <div
-      aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-20"
-    >
+    <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-20">
       <Canvas
         flat
         dpr={[1, 1.75]}
         camera={{ position: [0, 0, 5], fov: 35 }}
         gl={{ alpha: true, antialias: true }}
-        style={{ background: "transparent" }}
+        style={{ background: "transparent", pointerEvents: "none" }}
       >
         <ambientLight intensity={1.7} />
-        <directionalLight position={[2, 3, 4]} intensity={2.0} color="#fff1e4" />
-        <directionalLight position={[-3, -1, 3]} intensity={0.6} color="#ffd9b8" />
+        <directionalLight
+          position={[2, 3, 4]}
+          intensity={2.0}
+          color="#fff1e4"
+        />
+        <directionalLight
+          position={[-3, -1, 3]}
+          intensity={0.6}
+          color="#ffd9b8"
+        />
         <RibbonMesh reduce={reduce} />
       </Canvas>
     </div>
