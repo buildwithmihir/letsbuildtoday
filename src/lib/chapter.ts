@@ -1,13 +1,15 @@
 import { cache } from "react";
 import { createClient } from "@/lib/supabase/server";
+import { PUBLIC_CHAPTER_SLUGS, chapterMode } from "@/lib/chapter-links";
 
 export const FORM_TYPES = ["volunteer", "ambassador", "student"] as const;
 export type FormType = (typeof FORM_TYPES)[number];
 
+// "student" ka internal naam wahi hai (database me), screen pe "Delegate" dikhta hai
 export const FORM_LABELS: Record<FormType, string> = {
   volunteer: "Become a Volunteer",
   ambassador: "Become a Campus Ambassador",
-  student: "Student Registration",
+  student: "Become a Delegate",
 };
 
 export function isFormType(value: string): value is FormType {
@@ -47,7 +49,7 @@ export const getChapterBySlug = cache(
       .eq("is_active", true)
       .maybeSingle();
     return (data as Chapter | null) ?? null;
-  }
+  },
 );
 
 // All active chapters: national first, then state, district, city.
@@ -62,7 +64,15 @@ export const getActiveChapters = cache(async (): Promise<Chapter[]> => {
   return list.sort(
     (a, b) =>
       LEVEL_ORDER[a.level] - LEVEL_ORDER[b.level] ||
-      a.name.localeCompare(b.name)
+      a.name.localeCompare(b.name),
+  );
+});
+
+// Only the chapters the public may see (right now: Bihar only).
+export const getPublicChapters = cache(async (): Promise<Chapter[]> => {
+  const all = await getActiveChapters();
+  return all.filter(
+    (c) => c.level !== "national" && PUBLIC_CHAPTER_SLUGS.includes(c.slug),
   );
 });
 
@@ -74,9 +84,12 @@ export function mainSiteUrl(): string {
 }
 
 // Where "Explore Chapter" should go.
-// National chapter = the main site. Others = their own subdomain.
+// National chapter = the main site.
+// Path mode (default)  = /c/bihar
+// Subdomain mode       = https://bihar.yourdomain.in
 export function chapterUrl(chapter: Pick<Chapter, "slug" | "level">): string {
   if (chapter.level === "national") return "/";
+  if (chapterMode === "path") return `/c/${chapter.slug}`;
   const root = process.env.NEXT_PUBLIC_ROOT_DOMAIN || "localhost:3000";
   const protocol = root.startsWith("localhost") ? "http" : "https";
   return `${protocol}://${chapter.slug}.${root}`;

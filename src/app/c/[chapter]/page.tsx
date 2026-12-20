@@ -11,11 +11,13 @@ import {
   type Chapter,
   type FormType,
 } from "@/lib/chapter";
+import { inChapter } from "@/lib/chapter-links";
 import { getChapterContent } from "@/lib/public-chapter";
 
 type PageProps = { params: Promise<{ chapter: string }> };
 
-const FORM_ORDER: FormType[] = ["student", "volunteer", "ambassador"];
+// Volunteer, Campus Ambassador, Delegate
+const FORM_ORDER: FormType[] = ["volunteer", "ambassador", "student"];
 
 const FORM_DESCRIPTIONS: Record<FormType, string> = {
   student: "Join the platform, participate in activities and contribute ideas.",
@@ -23,7 +25,9 @@ const FORM_DESCRIPTIONS: Record<FormType, string> = {
   ambassador: "Represent Let’s Build Today at your educational institution.",
 };
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: PageProps): Promise<Metadata> {
   const { chapter: slug } = await params;
   const chapter = await getChapterBySlug(slug);
   if (!chapter) return {};
@@ -51,15 +55,18 @@ export default async function ChapterPage({ params }: PageProps) {
       FORM_ORDER.map(async (type) => ({
         type,
         ...(await getFormStatus(chapter.id, type)),
-      }))
+      })),
     ),
     getChapterContent(chapter.id),
   ]);
 
-  // The hero button follows the main registration (student form)
+  // The hero button follows the main registration (the Delegate form)
   const student = statuses.find((s) => s.type === "student")!;
   const cta = student.isOpen
-    ? { href: "/apply/student", label: "Register Now" }
+    ? {
+        href: inChapter(chapter.slug, "/apply/student"),
+        label: "Apply as Delegate",
+      }
     : null;
   const closedNote = student.closedMessage.replace(/\.$/, "");
 
@@ -105,7 +112,10 @@ export default async function ChapterPage({ params }: PageProps) {
                 </p>
                 <div className="mt-auto pt-7">
                   {s.isOpen ? (
-                    <Button href={`/apply/${s.type}`} arrow>
+                    <Button
+                      href={inChapter(chapter.slug, `/apply/${s.type}`)}
+                      arrow
+                    >
                       Apply now
                     </Button>
                   ) : (

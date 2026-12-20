@@ -3,11 +3,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import ApplyForm from "@/components/forms/ApplyForm";
 import { getChapterBySlug, getFormStatus, isFormType } from "@/lib/chapter";
+import { inChapter } from "@/lib/chapter-links";
 import { FORM_META } from "@/lib/validators";
 
 type PageProps = { params: Promise<{ chapter: string; formType: string }> };
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: PageProps): Promise<Metadata> {
   const { chapter: slug, formType } = await params;
   if (!isFormType(formType)) return {};
   const chapter = await getChapterBySlug(slug);
@@ -50,7 +53,7 @@ export default async function ApplyPage({ params }: PageProps) {
                 This form is not accepting applications right now.
               </p>
               <Link
-                href="/"
+                href={inChapter(chapter.slug, "/")}
                 className="mt-6 inline-block font-bold text-brand underline-offset-4 hover:underline"
               >
                 Back to {chapter.name}

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import SmoothScroll from "@/components/layout/SmoothScroll";
 import { Logo } from "@/components/layout/Navbar";
 import { getChapterBySlug, mainSiteUrl } from "@/lib/chapter";
+import { PUBLIC_CHAPTER_SLUGS, inChapter } from "@/lib/chapter-links";
 
 export default async function ChapterLayout({
   children,
@@ -12,17 +13,22 @@ export default async function ChapterLayout({
   params: Promise<{ chapter: string }>;
 }) {
   const { chapter: slug } = await params;
+
+  // chapters that are not public yet (for example Patna) show a 404
+  if (!PUBLIC_CHAPTER_SLUGS.includes(slug)) notFound();
+
   const chapter = await getChapterBySlug(slug);
   if (!chapter) notFound();
 
   const main = mainSiteUrl();
+  const home = inChapter(chapter.slug, "/");
 
   return (
     <SmoothScroll>
       <header className="sticky top-0 z-50 border-b border-line bg-background/80 backdrop-blur-xl">
         <div className="mx-auto flex max-w-[1400px] items-center justify-between px-5 py-3 sm:px-8 lg:px-12">
           <div className="flex items-center gap-4">
-            <Link href="/" aria-label={`${chapter.name} home`}>
+            <Link href={home} aria-label={`${chapter.name} home`}>
               <Logo />
             </Link>
             <span className="hidden rounded-full bg-brand px-4 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-white sm:inline-flex">
@@ -32,7 +38,7 @@ export default async function ChapterLayout({
 
           <nav className="flex items-center gap-6" aria-label="Chapter">
             <Link
-              href="/"
+              href={home}
               className="hidden text-[15px] font-bold text-foreground/75 transition-colors hover:text-brand sm:block"
             >
               Home
